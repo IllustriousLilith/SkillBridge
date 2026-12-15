@@ -1,3 +1,4 @@
+import { useRef } from 'react'
 import {
   GraduationCap,
   Palette,
@@ -10,6 +11,7 @@ import {
   type LucideIcon,
 } from 'lucide-react'
 import { categories } from '../data/content'
+import { useReveal } from '../hooks/useReveal'
 
 const icons: Record<string, LucideIcon> = {
   tutoring: GraduationCap,
@@ -23,22 +25,27 @@ const icons: Record<string, LucideIcon> = {
 }
 
 export default function Categories() {
-  return (
-    <section id="categories" className="section categories">
-      <div className="container">
-        <p className="eyebrow">{categories.eyebrow}</p>
-        <h2 className="categories__title">{categories.title}</h2>
+  const root = useRef<HTMLElement>(null)
+  useReveal(root)
 
-        <ul className="categories__grid">
+  return (
+    <section id="categories" className="section categories" ref={root}>
+      <div className="container">
+        <p className="eyebrow" data-reveal>{categories.eyebrow}</p>
+        <h2 className="categories__title" data-reveal>{categories.title}</h2>
+
+        <ul className="categories__grid" data-reveal-group>
           {categories.items.map((item, i) => {
             const Icon = icons[item.id] ?? Sparkles
             return (
-              <li key={item.id} className="cat-card" tabIndex={0}>
-                <span className="cat-card__num">
-                  {String(i + 1).padStart(2, '0')}
-                </span>
-                <Icon size={30} strokeWidth={1.5} className="cat-card__icon" />
-                <h3 className="cat-card__label">{item.label}</h3>
+              <li key={item.id} className="cat-cell" data-reveal-item>
+                <div className="cat-card" tabIndex={0}>
+                  <span className="cat-card__num">
+                    {String(i + 1).padStart(2, '0')}
+                  </span>
+                  <Icon size={30} strokeWidth={1.5} className="cat-card__icon" />
+                  <h3 className="cat-card__label">{item.label}</h3>
+                </div>
               </li>
             )
           })}

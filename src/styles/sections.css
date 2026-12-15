@@ -131,3 +131,32 @@
     gap: var(--space-4);
   }
 }
+
+/* ---------- Reveal wrappers ---------- */
+/* GSAP animates the <li>; the hover effects stay on the inner card,
+   so the two never fight over the same transform. */
+.cat-cell,
+.path-cell {
+  display: flex;
+}
+
+.cat-cell > .cat-card,
+.path-cell > .path-card {
+  flex: 1;
+}
+
+/* ---------- Scroll progress ---------- */
+.scroll-progress {
+  position: fixed;
+  inset: 0 0 auto 0;
+  z-index: 200;
+  height: 3px;
+  pointer-events: none;
+}
+
+.scroll-progress__bar {
+  height: 100%;
+  background: linear-gradient(90deg, var(--accent), var(--accent-2));
+  transform: scaleX(0);
+  transform-origin: left;
+}
