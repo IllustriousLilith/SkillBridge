@@ -160,3 +160,18 @@
   transform: scaleX(0);
   transform-origin: left;
 }
+
+/* ---------- Full-screen sections for snapping (desktop, tall screens) ---------- */
+@media (min-width: 901px) and (min-height: 700px) {
+  .overview,
+  .categories {
+    min-height: 100svh;
+    display: flex;
+    align-items: center;
+    padding-block: 6rem 3rem;
+  }
+
+  .cat-card {
+    min-height: 150px;
+  }
+}
