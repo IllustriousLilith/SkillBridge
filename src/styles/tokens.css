@@ -1,0 +1,40 @@
+:root {
+  /* Colors (placeholder brand, easy to change) */
+  --bg: #0a0a0f;
+  --bg-elevated: #12121a;
+  --surface: #1a1a26;
+  --line: rgba(242, 239, 233, 0.12);
+  --text: #f2efe9;
+  --text-muted: rgba(242, 239, 233, 0.66);
+  --accent: #d8b56a;
+  --accent-2: #7aa7ff;
+
+  /* Fonts */
+  --font-display: 'Cinzel Variable', Georgia, serif;
+  --font-body: 'Outfit Variable', system-ui, sans-serif;
+
+  /* Fluid type scale */
+  --fs-hero: clamp(2.75rem, 8vw + 0.5rem, 7.5rem);
+  --fs-h1: clamp(2.25rem, 5vw + 0.5rem, 4.5rem);
+  --fs-h2: clamp(1.75rem, 3.5vw + 0.5rem, 3rem);
+  --fs-h3: clamp(1.25rem, 1.5vw + 0.75rem, 1.75rem);
+  --fs-body: clamp(1rem, 0.4vw + 0.9rem, 1.125rem);
+  --fs-small: 0.875rem;
+
+  /* Spacing */
+  --space-1: 0.5rem;
+  --space-2: 1rem;
+  --space-3: 1.5rem;
+  --space-4: 2.5rem;
+  --space-5: 4rem;
+  --space-6: clamp(5rem, 10vw, 9rem);
+
+  /* Layout */
+  --container: 1200px;
+  --gutter: clamp(1.25rem, 4vw, 3rem);
+  --radius: 14px;
+
+  /* Motion */
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --dur: 0.4s;
+}

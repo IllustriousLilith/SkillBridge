@@ -1,0 +1,80 @@
+.hero {
+  position: relative;
+  isolation: isolate;
+  min-height: 100svh;
+  display: flex;
+  align-items: center;
+  overflow: hidden;
+  padding-block: 8rem 6rem;
+}
+
+.hero__bg {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background:
+    radial-gradient(60% 50% at 78% 18%, rgba(122, 167, 255, 0.22), transparent 70%),
+    radial-gradient(50% 45% at 18% 82%, rgba(216, 181, 106, 0.18), transparent 70%),
+    linear-gradient(180deg, #0a0a0f 0%, #0d0d16 60%, #0a0a0f 100%);
+}
+
+.hero__title {
+  margin-block: 1.25rem 1.75rem;
+  font-size: clamp(2.1rem, 6.5vw, 5.75rem);
+  line-height: 1.05;
+  text-transform: uppercase;
+}
+
+.hero__line {
+  display: block;
+}
+
+.hero__line.is-accent {
+  color: var(--accent);
+}
+
+.hero__lede {
+  max-width: 52ch;
+  font-size: clamp(1.05rem, 0.5vw + 0.95rem, 1.3rem);
+}
+
+.hero__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+  margin-top: 2.5rem;
+}
+
+.hero__scroll {
+  position: absolute;
+  left: 50%;
+  bottom: 1.75rem;
+  translate: -50% 0;
+  color: var(--text-muted);
+  animation: bob 2s ease-in-out infinite;
+}
+
+/* Temporary CSS entrance. Replaced by GSAP in Step 8. */
+.hero__content > * {
+  animation: rise 0.9s var(--ease-out) both;
+}
+.hero__content > :nth-child(1) { animation-delay: 0.1s; }
+.hero__content > :nth-child(2) { animation-delay: 0.25s; }
+.hero__content > :nth-child(3) { animation-delay: 0.4s; }
+.hero__content > :nth-child(4) { animation-delay: 0.55s; }
+
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(24px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes bob {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(8px); }
+}
