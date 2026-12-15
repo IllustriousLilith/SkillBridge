@@ -1,12 +1,12 @@
 import { useLayoutEffect, type RefObject } from 'react'
 import { gsap } from '../lib/gsap'
+import { NATIVE_REVEAL_QUERY } from '../lib/panels'
 
 /**
- * Reveals elements inside `root` as they scroll into view.
+ * Scroll-triggered reveals for native-scroll mode (mobile and short windows).
+ * In panel mode the transition hook plays the reveals instead.
  * - [data-reveal]: a single element fades up
  * - [data-reveal-group]: its [data-reveal-item] children fade up in a stagger
- * Queries are scoped to `root`, so each section only animates its own elements.
- * Skipped entirely when the user prefers reduced motion.
  */
 export function useReveal(root: RefObject<HTMLElement | null>) {
   useLayoutEffect(() => {
@@ -15,7 +15,7 @@ export function useReveal(root: RefObject<HTMLElement | null>) {
 
     const mm = gsap.matchMedia()
 
-    mm.add('(prefers-reduced-motion: no-preference)', () => {
+    mm.add(NATIVE_REVEAL_QUERY, () => {
       gsap.utils.toArray<HTMLElement>('[data-reveal]', scope).forEach((el) => {
         gsap.from(el, {
           y: 40,

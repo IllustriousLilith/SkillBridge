@@ -175,3 +175,29 @@
     min-height: 150px;
   }
 }
+
+/* ---------- Panel mode (desktop): one section per scroll ---------- */
+html.is-panels,
+html.is-panels body {
+  height: 100%;
+  overflow: hidden;
+}
+
+html.is-panels main {
+  position: fixed;
+  inset: 0;
+}
+
+html.is-panels main > section {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+}
+
+/* No scrolling in panel mode, so the navbar background follows the section */
+html.is-panels:not([data-panel='0']) .nav {
+  background: rgba(10, 10, 15, 0.78);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border-bottom-color: var(--line);
+}

@@ -4,12 +4,12 @@ import ScrollProgress from './components/ScrollProgress'
 import Hero from './sections/Hero'
 import Overview from './sections/Overview'
 import Categories from './sections/Categories'
-import { useSectionSnap } from './hooks/useSectionSnap'
+import { useSectionTransitions } from './hooks/useSectionTransitions'
 import { useAnchorScroll } from './hooks/useAnchorScroll'
 
 function App() {
   const main = useRef<HTMLElement>(null)
-  useSectionSnap(main)
+  useSectionTransitions(main)
   useAnchorScroll()
 
   return (
