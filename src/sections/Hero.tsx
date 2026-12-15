@@ -7,6 +7,9 @@ export default function Hero() {
   const root = useRef<HTMLElement>(null)
 
   useLayoutEffect(() => {
+    const section = root.current
+    if (!section) return
+
     const mm = gsap.matchMedia()
 
     // Entrance: only for users who have not asked for reduced motion
@@ -22,7 +25,7 @@ export default function Hero() {
           .from('.hero__actions .btn', { y: 20, opacity: 0, duration: 0.7, stagger: 0.1 }, 1.15)
           .from('.hero__scroll', { opacity: 0, duration: 0.8 }, 1.5)
       },
-      root,
+      section,
     )
 
     // Parallax: desktop only, and only without reduced motion
@@ -30,7 +33,7 @@ export default function Hero() {
       '(prefers-reduced-motion: no-preference) and (min-width: 901px)',
       () => {
         const scrub = {
-          trigger: '.hero',
+          trigger: section,
           start: 'top top',
           end: 'bottom top',
           scrub: true,
@@ -38,7 +41,7 @@ export default function Hero() {
         gsap.to('.hero__bg', { yPercent: 10, ease: 'none', scrollTrigger: scrub })
         gsap.to('.hero__content', { y: -60, opacity: 0.25, ease: 'none', scrollTrigger: scrub })
       },
-      root,
+      section,
     )
 
     return () => mm.revert()
