@@ -2,9 +2,7 @@
 import { gsap } from '../lib/gsap'
 
 /**
- * Handles every in-page #link (navbar, hero buttons, footer).
- * Panel mode: asks the transition hook to switch to that section.
- * Native mode: glides to it with GSAP.
+ * Glides to every in-page #link (navbar, hero buttons, footer) with GSAP.
  * Links to sections that don't exist yet are left alone.
  */
 export function useAnchorScroll() {
@@ -23,22 +21,14 @@ export function useAnchorScroll() {
       if (!target) return
 
       e.preventDefault()
+      const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches
 
-      if (document.documentElement.classList.contains('is-panels')) {
-        const section = target.closest<HTMLElement>('main > section')
-        if (section) {
-          window.dispatchEvent(new CustomEvent('panel:goto', { detail: { section } }))
-        }
-      } else {
-        const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches
-        gsap.to(window, {
-          scrollTo: { y: target, autoKill: true },
-          duration: reduce ? 0 : 1.1,
-          ease: 'power3.inOut',
-          overwrite: true,
-        })
-      }
-
+      gsap.to(window, {
+        scrollTo: { y: target, autoKill: true },
+        duration: reduce ? 0 : 1.1,
+        ease: 'power3.inOut',
+        overwrite: true,
+      })
       history.pushState(null, '', id)
     }
 

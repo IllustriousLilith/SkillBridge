@@ -1,19 +1,12 @@
 import { useLayoutEffect, useRef } from 'react'
 import { gsap } from '../lib/gsap'
-import { PANELS_QUERY, NATIVE_QUERY } from '../lib/panels'
 
 export default function ScrollProgress() {
   const bar = useRef<HTMLDivElement>(null)
 
   useLayoutEffect(() => {
-    const el = bar.current
-    if (!el) return
-
-    const mm = gsap.matchMedia()
-
-    // Native scrolling: the bar follows the page scroll
-    mm.add(NATIVE_QUERY, () => {
-      gsap.to(el, {
+    const ctx = gsap.context(() => {
+      gsap.to(bar.current, {
         scaleX: 1,
         ease: 'none',
         scrollTrigger: {
@@ -24,27 +17,7 @@ export default function ScrollProgress() {
         },
       })
     })
-
-    // Panel mode: the bar follows the current section
-    mm.add(PANELS_QUERY, () => {
-      const onChange = (e: Event) => {
-        const { index, total } = (e as CustomEvent<{ index: number; total: number }>).detail
-        gsap.to(el, {
-          scaleX: total > 1 ? index / (total - 1) : 0,
-          duration: 0.8,
-          ease: 'power3.out',
-          overwrite: true,
-        })
-      }
-      window.addEventListener('panelchange', onChange)
-      return () => {
-        window.removeEventListener('panelchange', onChange)
-        gsap.killTweensOf(el)
-        gsap.set(el, { clearProps: 'transform' })
-      }
-    })
-
-    return () => mm.revert()
+    return () => ctx.revert()
   }, [])
 
   return (

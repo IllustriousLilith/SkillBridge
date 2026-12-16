@@ -12,34 +12,17 @@ export default function Hero() {
 
     const mm = gsap.matchMedia()
 
-    // Entrance: only for users who have not asked for reduced motion
+    // Load-in animation, skipped for users who prefer reduced motion
     mm.add(
       '(prefers-reduced-motion: no-preference)',
       () => {
         const tl = gsap.timeline({ defaults: { ease: 'power4.out' } })
 
-        tl.from('.hero__bg', { scale: 1.15, opacity: 0, duration: 1.6, ease: 'power2.out' }, 0)
-          .from('.hero__content .eyebrow', { y: 20, opacity: 0, duration: 0.8 }, 0.3)
-          .from('.hero__line-inner', { yPercent: 110, duration: 1.1, stagger: 0.12 }, 0.45)
-          .from('.hero__lede', { y: 24, opacity: 0, duration: 0.9 }, 1.0)
-          .from('.hero__actions .btn', { y: 20, opacity: 0, duration: 0.7, stagger: 0.1 }, 1.15)
-          .from('.hero__scroll', { opacity: 0, duration: 0.8 }, 1.5)
-      },
-      section,
-    )
-
-    // Parallax: desktop only, and only without reduced motion
-    mm.add(
-      '(prefers-reduced-motion: no-preference) and (min-width: 901px)',
-      () => {
-        const scrub = {
-          trigger: section,
-          start: 'top top',
-          end: 'bottom top',
-          scrub: true,
-        }
-        gsap.to('.hero__bg', { yPercent: 10, ease: 'none', scrollTrigger: scrub })
-        gsap.to('.hero__content', { y: -60, opacity: 0.25, ease: 'none', scrollTrigger: scrub })
+        tl.from('.hero__content .eyebrow', { y: 20, opacity: 0, duration: 0.8 }, 0.2)
+          .from('.hero__line-inner', { yPercent: 110, duration: 1.1, stagger: 0.12 }, 0.35)
+          .from('.hero__lede', { y: 24, opacity: 0, duration: 0.9 }, 0.9)
+          .from('.hero__actions .btn', { y: 20, opacity: 0, duration: 0.7, stagger: 0.1 }, 1.05)
+          .from('.hero__scroll', { opacity: 0, duration: 0.8 }, 1.4)
       },
       section,
     )

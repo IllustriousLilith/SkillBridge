@@ -1,28 +1,25 @@
-
+import { lazy, Suspense } from 'react'
 import Navbar from './components/Navbar'
 import ScrollProgress from './components/ScrollProgress'
 import Hero from './sections/Hero'
 import Overview from './sections/Overview'
 import Categories from './sections/Categories'
-import { useSectionTransitions } from './hooks/useSectionTransitions'
 import { useAnchorScroll } from './hooks/useAnchorScroll'
-import { lazy, Suspense, useRef } from 'react'
 
-const Scene3D = lazy(() => import('./components/Scene3D'))
+// Three.js is loaded in its own chunk so it never blocks the first paint
+const BridgeScene = lazy(() => import('./components/BridgeScene'))
 
 function App() {
-  const main = useRef<HTMLElement>(null)
-  useSectionTransitions(main)
   useAnchorScroll()
 
   return (
     <>
       <Suspense fallback={null}>
-        <Scene3D />
+        <BridgeScene />
       </Suspense>
       <ScrollProgress />
       <Navbar />
-      <main ref={main}>
+      <main>
         <Hero />
         <Overview />
         <Categories />
